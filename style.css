@@ -577,6 +577,12 @@ h3 {
 .fleet-cta {
   margin-top: var(--space-12);
 }
+.fleet-note {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  max-width: none;
+}
 @media (max-width: 900px) {
   .fleet-card--wide,
   .fleet-card--narrow {
@@ -704,6 +710,7 @@ h3 {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
+  object-position: left center;
   border-radius: var(--radius-lg);
 }
 .check-list {
