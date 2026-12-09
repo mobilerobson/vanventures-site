@@ -1,0 +1,168 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# VanVentures site editor. Open https://vanventuresmt.com/admin/ and sign in.
+# Only GitHub accounts with write access to this repository can save changes.
+
+backend:
+  name: github
+  repo: mobilerobson/vanventures-site
+  branch: main
+  auth_methods: [token]
+  commit_messages:
+    update: "Update {{collection}} “{{slug}}” from the site editor"
+    uploadMedia: "Upload photo “{{path}}” from the site editor"
+    deleteMedia: "Delete photo “{{path}}” from the site editor"
+
+site_url: https://vanventuresmt.com
+display_url: https://vanventuresmt.com
+logo:
+  src: /assets/og.jpg
+
+media_folder: /assets/uploads
+public_folder: /assets/uploads
+
+collections:
+  - name: page
+    label: Website sections
+    description: Each section matches a part of the home page. Save, and the live site updates in about a minute.
+    icon: web
+    files:
+      - name: business
+        label: Business info (phone, email, address, booking link)
+        file: _data/business.yml
+        fields:
+          - { label: Business name, name: name, widget: string }
+          - { label: Also known as, name: alternate_name, widget: string }
+          - { label: Phone, name: phone, widget: string, hint: "Format like (406) 587-0933. Used everywhere on the site." }
+          - { label: Email, name: email, widget: string, hint: "Quote requests are addressed to this email." }
+          - { label: Street and suite, name: street, widget: string }
+          - { label: City, name: city, widget: string }
+          - { label: State, name: state, widget: string }
+          - { label: ZIP, name: zip, widget: string }
+          - { label: Online booking link, name: booking_url, widget: string }
+          - { label: Booking button text, name: booking_label, widget: string }
+          - { label: Footer tagline, name: footer_line, widget: string }
+
+      - name: hero
+        label: Top of page (headline, main photo, quick facts)
+        file: _data/hero.yml
+        fields:
+          - { label: Small line above headline, name: kicker, widget: string }
+          - { label: Headline, name: headline, widget: text }
+          - { label: Intro paragraph, name: lede, widget: text }
+          - { label: Main photo, name: image, widget: image, hint: "Wide landscape photo, at least 1600 pixels wide." }
+          - { label: Photo description (for screen readers and Google), name: image_alt, widget: text }
+          - label: Quick facts bar
+            name: facts
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: string }
+
+      - name: pickup
+        label: Express pickup
+        file: _data/pickup.yml
+        fields:
+          - { label: Heading, name: heading, widget: string }
+          - { label: Intro paragraph, name: lede, widget: text }
+          - { label: Photo, name: image, widget: image }
+          - { label: Photo description, name: image_alt, widget: text }
+          - label: Steps
+            name: steps
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { label: Step title, name: title, widget: string }
+              - { label: Step text, name: text, widget: text }
+          - { label: Verify-a-text note (the office phone is added after it), name: verify_note, widget: text }
+
+      - name: fleet
+        label: Fleet
+        file: _data/fleet.yml
+        fields:
+          - { label: Heading, name: heading, widget: string }
+          - { label: Intro paragraph, name: lede, widget: text }
+          - label: Vehicle classes
+            name: classes
+            widget: list
+            summary: "{{name}}"
+            fields:
+              - { label: Class name, name: name, widget: string }
+              - { label: Who it is for, name: for, widget: string }
+              - label: Card width
+                name: size
+                widget: select
+                default: wide
+                options:
+                  - { label: Wide, value: wide }
+                  - { label: Narrow, value: narrow }
+                hint: "Cards sit two per row on desktop; pair a wide card with a narrow one."
+              - { label: Photo, name: image, widget: image }
+              - { label: Photo description, name: image_alt, widget: text }
+              - { label: Models, name: models, widget: list, field: { label: Model, name: model, widget: string } }
+          - { label: Rates link text, name: link_text, widget: string }
+          - { label: Note under the fleet, name: note, widget: string }
+
+      - name: drives
+        label: Drive times
+        file: _data/drives.yml
+        fields:
+          - { label: Heading, name: heading, widget: string }
+          - { label: Intro paragraph, name: intro, widget: text }
+          - label: Routes
+            name: routes
+            widget: list
+            summary: "{{place}}"
+            fields:
+              - { label: Destination, name: place, widget: string }
+              - { label: Route, name: via, widget: string, required: false }
+              - { label: Distance, name: distance, widget: string }
+              - { label: Drive time, name: time, widget: string }
+          - { label: Note under the table, name: note, widget: string }
+
+      - name: groups
+        label: Groups and agencies
+        file: _data/groups.yml
+        fields:
+          - { label: Heading, name: heading, widget: string }
+          - { label: Intro paragraph, name: lede, widget: text }
+          - { label: Checklist, name: points, widget: list, field: { label: Point, name: point, widget: string } }
+          - { label: Button text, name: button, widget: string }
+          - { label: Photo, name: image, widget: image }
+          - { label: Photo description, name: image_alt, widget: text }
+
+      - name: basics
+        label: Rental basics (FAQ)
+        file: _data/basics.yml
+        fields:
+          - { label: Heading, name: heading, widget: string }
+          - { label: Intro, name: intro, widget: text }
+          - label: Questions
+            name: faqs
+            widget: list
+            summary: "{{question}}"
+            fields:
+              - { label: Question, name: question, widget: string }
+              - label: Answer
+                name: answer
+                widget: richtext
+                buttons: [bold, italic, link, bulleted-list, numbered-list]
+                editor_components: []
+
+      - name: contact
+        label: Contact and quote form
+        file: _data/contact.yml
+        fields:
+          - { label: Heading, name: heading, widget: string }
+          - { label: Intro paragraph, name: lede, widget: text }
+          - { label: Quote form title, name: form_title, widget: string }
+
+      - name: seo
+        label: Google and social sharing
+        file: _data/seo.yml
+        fields:
+          - { label: Browser tab and Google title, name: title, widget: string, hint: "Keep under about 60 characters." }
+          - { label: Google description, name: description, widget: text, hint: "Keep under about 160 characters." }
+          - { label: Social share title, name: share_title, widget: string }
+          - { label: Social share description, name: share_description, widget: text }
+          - { label: Social share image, name: share_image, widget: image, hint: "1200 x 630 pixels works best." }

@@ -1,0 +1,43 @@
+heading: Pick the size of the trip
+lede: Every class is chosen for Montana roads. Models listed are in the fleet today; your reservation holds a vehicle class, and availability changes by date.
+classes:
+  - name: Passenger vans
+    for: Teams, wedding parties and crews who want one vehicle and one driver.
+    size: wide
+    image: /assets/fleet-van-1400.webp
+    image_alt: Hikers heading up the trail from a white low-roof passenger van parked at an autumn trailhead
+    models:
+      - Ford Transit 350 XL AWD, low roof
+  - name: Minivans
+    for: Families and friend groups who want sliding doors and three rows.
+    size: narrow
+    image: /assets/fleet-minivan-1200.webp
+    image_alt: A blue minivan with its sliding door open beside a cooler, daypacks and hiking boots at a trailhead
+    models:
+      - Toyota Sienna Hybrid AWD, 8-passenger
+      - Toyota Sienna Hybrid AWD, 7-passenger
+  - name: Cars and crossovers
+    for: Couples and solo travelers who still want all-wheel drive.
+    size: narrow
+    image: /assets/fleet-crossover-1200.webp
+    image_alt: A blue-gray compact crossover parked at a gravel pullout beside a wide Montana river
+    models:
+      - Toyota Corolla Hybrid AWD
+      - Subaru Crosstrek AWD
+      - Toyota Corolla Cross AWD
+  - name: SUVs
+    for: Ski gear, coolers and room for the drive through Gallatin Canyon.
+    size: wide
+    image: /assets/fleet-suv-1200.webp
+    image_alt: A gray compact SUV with skis on its roof rack driving a snow-packed mountain road
+    models:
+      - Nissan Rogue Rock Creek AWD
+      - Ford Bronco Sport AWD
+      - Mazda CX-50 AWD
+      - Subaru Ascent AWD, three rows
+      - Kia Telluride AWD, three rows
+      - Ford Expedition 4x4
+      - Toyota Sequoia 4x4
+      - Ford Bronco Raptor 4x4
+link_text: See live rates for your dates
+note: Photos are representative. Exact model, trim and color depend on availability.

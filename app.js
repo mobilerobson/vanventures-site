@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var EMAIL = 'bozeman@nextcar.com';
+  var EMAIL = document.body.getAttribute('data-email') || 'bozeman@nextcar.com';
 
   /* Header shadow once the page scrolls */
   var header = document.querySelector('[data-header]');

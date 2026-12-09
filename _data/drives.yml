@@ -1,0 +1,16 @@
+heading: Big Sky in an hour. Yellowstone in ninety minutes.
+intro: Mileage is unlimited as long as you stay in Montana, Wyoming and Idaho. That covers Yellowstone, Grand Teton and Jackson, and Glacier.
+routes:
+  - place: Big Sky
+    via: US-191 through Gallatin Canyon
+    distance: About 50 mi
+    time: About 1 hr
+  - place: Yellowstone, North Entrance
+    via: I-90 to Livingston, then US-89 through Paradise Valley to Gardiner
+    distance: About 85 mi
+    time: About 1.5 hr
+  - place: Yellowstone, West Entrance
+    via: US-191 past Big Sky to West Yellowstone
+    distance: About 90 mi
+    time: 1 hr 45 min to 2 hr
+note: Times are for clear roads without stops. Winter weather and wildlife add to them.

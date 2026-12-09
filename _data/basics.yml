@@ -1,0 +1,28 @@
+heading: Rental basics, in plain English
+intro: The short version of our terms. Your rental agreement has the full text.
+faqs:
+  - question: Who can rent?
+    answer: |-
+      Renters must be at least 21 with a valid driver's license, a photo ID, and a credit or debit card in their own name.
+
+      Drivers aged 21 to 24 pay an additional $25 per day, can rent selected vehicle classes, and need to show proof of insurance.
+  - question: What insurance do I need?
+    answer: |-
+      You need full-coverage auto insurance for the rental, through your booking agent, a qualifying credit card benefit, or your own policy.
+
+      Our optional Collision Damage Waiver covers collision damage to the rental vehicle only. It does not cover glass, tires or wheels.
+  - question: Where can I drive, and how far?
+    answer: |-
+      Drive anywhere in Montana, Wyoming and Idaho with unlimited mileage.
+
+      Outside those three states, a $50 per day cross-border fee applies, mileage is limited to 100 miles per day, and extra miles are $1.00 each.
+  - question: How much is the deposit?
+    answer: A refundable deposit of $200 to $500 is held on your card and released after the vehicle is returned.
+  - question: What about fuel?
+    answer: Return the vehicle with the same fuel level it had at pickup. If it comes back lower, we refill it at $4.89 per gallon plus a $7.00 administration fee.
+  - question: Can I return after hours?
+    answer: Yes. Text the agent who contacted you at pickup with where the vehicle is parked and what time you parked it. Without that text, the rental stays open until we verify the vehicle the next morning.
+  - question: Can I drop the vehicle in another city?
+    answer: No. One-way rentals are not available. Every vehicle comes back to its pickup location.
+  - question: Can I take it off-road?
+    answer: No. Our vehicles are for paved, maintained roads only. A vehicle returned with excessive mud is charged a $300 cleaning fee.

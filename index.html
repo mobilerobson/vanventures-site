@@ -1,22 +1,29 @@
+---
+---
+{%- assign b = site.data.business -%}
+{%- assign tel = b.phone | remove: '(' | remove: ')' | remove: ' ' | remove: '-' | remove: '.' -%}
+{%- assign hero = site.data.hero -%}{%- assign pickup = site.data.pickup -%}{%- assign fleet = site.data.fleet -%}
+{%- assign drives = site.data.drives -%}{%- assign groups = site.data.groups -%}{%- assign basics = site.data.basics -%}
+{%- assign contact = site.data.contact -%}{%- assign seo = site.data.seo -%}
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>VanVentures Montana | AWD Van &amp; SUV Rentals at Bozeman Airport (BZN)</title>
+    <title>{{ seo.title | escape }}</title>
     <meta
       name="description"
-      content="VanVentures Montana runs NextCar of Bozeman: all-wheel-drive SUVs, minivans and 15-passenger vans waiting at BZN. No counter, unlimited miles in MT, WY and ID."
+      content="{{ seo.description | escape }}"
     />
     <link rel="canonical" href="https://vanventuresmt.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://vanventuresmt.com/" />
-    <meta property="og:title" content="VanVentures Montana | AWD Van &amp; SUV Rentals at Bozeman Airport" />
+    <meta property="og:title" content="{{ seo.share_title | escape }}" />
     <meta
       property="og:description"
-      content="Land at BZN and walk to your all-wheel-drive rental. SUVs, minivans and 15-passenger vans from a locally owned Bozeman company."
+      content="{{ seo.share_description | escape }}"
     />
-    <meta property="og:image" content="https://vanventuresmt.com/assets/og.jpg" />
+    <meta property="og:image" content="https://vanventuresmt.com{{ seo.share_image }}" />
     <meta name="theme-color" content="#1f3329" />
     <link rel="icon" href="data:," />
     <script>
@@ -27,27 +34,31 @@
     <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
     <link href="https://api.fontshare.com/v2/css?f[]=zodiak@400&display=swap" rel="stylesheet" />
     <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet" />
-    <link rel="preload" as="image" href="./assets/hero-1672.webp" imagesrcset="./assets/hero-900.webp 900w, ./assets/hero-1672.webp 1672w" imagesizes="100vw" />
-    <link rel="stylesheet" href="./base.css" />
-    <link rel="stylesheet" href="./style.css" />
+    {%- if hero.image contains '/uploads/' %}
+    <link rel="preload" as="image" href="{{ hero.image }}" />
+    {%- else %}
+    <link rel="preload" as="image" href="{{ hero.image }}" imagesrcset="{{ hero.image | replace: '-1672.webp', '-900.webp' }} 900w, {{ hero.image }} 1672w" imagesizes="100vw" />
+    {%- endif %}
+    <link rel="stylesheet" href="/base.css" />
+    <link rel="stylesheet" href="/style.css" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "AutoRental",
-        "name": "VanVentures Montana",
+        "name": {{ b.name | jsonify }},
         "url": "https://vanventuresmt.com/",
-        "image": "https://vanventuresmt.com/assets/og.jpg",
-        "alternateName": "NextCar of Bozeman",
-        "description": "Locally owned all-wheel-drive car, SUV and passenger van rentals with express pickup at Bozeman Yellowstone International Airport.",
-        "telephone": "+1-406-587-0933",
-        "email": "bozeman@nextcar.com",
+        "image": "https://vanventuresmt.com{{ seo.share_image }}",
+        "alternateName": {{ b.alternate_name | jsonify }},
+        "description": {{ seo.share_description | jsonify }},
+        "telephone": "+1-{{ tel | slice: 0, 3 }}-{{ tel | slice: 3, 3 }}-{{ tel | slice: 6, 4 }}",
+        "email": {{ b.email | jsonify }},
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "1377 Spooner Rd, Suite A3",
-          "addressLocality": "Belgrade",
-          "addressRegion": "MT",
-          "postalCode": "59714",
+          "streetAddress": {{ b.street | jsonify }},
+          "addressLocality": {{ b.city | jsonify }},
+          "addressRegion": {{ b.state | jsonify }},
+          "postalCode": "{{ b.zip }}",
           "addressCountry": "US"
         },
         "areaServed": ["Bozeman", "Belgrade", "Big Sky", "Yellowstone National Park"]
@@ -55,7 +66,7 @@
     </script>
   </head>
 
-  <body>
+  <body data-email="{{ b.email | escape }}">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header" data-header>
@@ -81,10 +92,10 @@
           </ul>
           <a
             class="btn btn-primary nav-cta"
-            href="https://nextcarrental.com/car-rental-Bozeman.html"
+            href="{{ b.booking_url | escape }}"
             target="_blank"
             rel="noopener noreferrer"
-            >Check availability</a
+            >{{ b.booking_label | escape }}</a
           >
         </nav>
       </div>
@@ -93,33 +104,21 @@
     <main id="main">
       <!-- Hero -->
       <section class="hero" id="top" aria-labelledby="hero-title">
-        <img
-          class="hero-img"
-          src="./assets/hero-1672.webp"
-          srcset="./assets/hero-900.webp 900w, ./assets/hero-1672.webp 1672w"
-          sizes="100vw"
-          width="1672"
-          height="941"
-          alt="A white low-roof passenger van on an open Montana highway in low golden light, with a snow-capped mountain range behind it"
-          fetchpriority="high"
-        />
+        {% include img.html class="hero-img" src=hero.image alt=hero.image_alt sizes="100vw" width="1672" height="941" eager=true %}
         <div class="hero-scrim" aria-hidden="true"></div>
         <div class="wrap hero-content">
-          <p class="hero-kicker">Bozeman Yellowstone International Airport</p>
-          <h1 id="hero-title">Land at BZN. Your <span class="nowrap">all-wheel-drive</span> is already parked out front.</h1>
-          <p class="hero-lede">
-            VanVentures Montana is the locally owned company behind NextCar of Bozeman. Finish the paperwork from
-            your phone, skip the rental counter, and drive off in an SUV, minivan or 15-passenger van.
-          </p>
+          <p class="hero-kicker">{{ hero.kicker | escape }}</p>
+          <h1 id="hero-title">{{ hero.headline | escape | replace: 'all-wheel-drive', '<span class="nowrap">all-wheel-drive</span>' }}</h1>
+          <p class="hero-lede">{{ hero.lede | escape }}</p>
           <div class="hero-actions">
             <a
               class="btn btn-primary btn-lg"
-              href="https://nextcarrental.com/car-rental-Bozeman.html"
+              href="{{ b.booking_url | escape }}"
               target="_blank"
               rel="noopener noreferrer"
-              >Check availability</a
+              >{{ b.booking_label | escape }}</a
             >
-            <a class="hero-phone" href="tel:+14065870933">or call (406) 587-0933</a>
+            <a class="hero-phone" href="tel:+1{{ tel }}">or call {{ b.phone | escape }}</a>
           </div>
         </div>
       </section>
@@ -127,22 +126,12 @@
       <!-- Facts -->
       <section class="facts" aria-label="At a glance">
         <dl class="wrap facts-grid">
+          {%- for f in hero.facts %}
           <div>
-            <dt>No counter</dt>
-            <dd>Paperwork is finished before your flight lands.</dd>
+            <dt>{{ f.title | escape }}</dt>
+            <dd>{{ f.text | escape }}</dd>
           </div>
-          <div>
-            <dt>AWD and 4WD</dt>
-            <dd>A fleet picked for canyon roads and ski days.</dd>
-          </div>
-          <div>
-            <dt>Unlimited miles</dt>
-            <dd>Anywhere in Montana, Wyoming and Idaho.</dd>
-          </div>
-          <div>
-            <dt>5 to 15 seats</dt>
-            <dd>From a Corolla to a 15-passenger Transit.</dd>
-          </div>
+          {%- endfor %}
         </dl>
       </section>
 
@@ -150,67 +139,27 @@
       <section class="section pickup" id="pickup" aria-labelledby="pickup-title">
         <div class="wrap pickup-grid">
           <figure class="pickup-figure reveal">
-            <img
-              src="./assets/pickup-1200.webp"
-              srcset="./assets/pickup-700.webp 700w, ./assets/pickup-1200.webp 1200w"
-              sizes="(min-width: 900px) 42vw, 100vw"
-              width="1200"
-              height="900"
-              loading="lazy"
-              decoding="async"
-              alt="A traveler loading bags into an SUV in the parking lot outside a timber-framed airport terminal at dusk"
-            />
+            {% include img.html src=pickup.image alt=pickup.image_alt sizes="(min-width: 900px) 42vw, 100vw" width="1200" height="900" %}
           </figure>
 
           <div class="pickup-copy">
-            <h2 id="pickup-title">Bags in hand to wheels rolling, without a line</h2>
-            <p class="section-lede">
-              We run an express location. Everything a counter agent would do, we do with you ahead of time, so the
-              only thing left at the airport is the drive.
-            </p>
+            <h2 id="pickup-title">{{ pickup.heading | escape }}</h2>
+            <p class="section-lede">{{ pickup.lede | escape }}</p>
 
             <ol class="steps" role="list">
+              {%- for step in pickup.steps %}
               <li class="reveal">
-                <span class="step-num" aria-hidden="true">1</span>
+                <span class="step-num" aria-hidden="true">{{ forloop.index }}</span>
                 <div>
-                  <h3>Reserve your vehicle</h3>
-                  <p>Book online through NextCar of Bozeman, or call us and we will set it up with you.</p>
+                  <h3>{{ step.title | escape }}</h3>
+                  <p>{{ step.text | escape }}</p>
                 </div>
               </li>
-              <li class="reveal">
-                <span class="step-num" aria-hidden="true">2</span>
-                <div>
-                  <h3>Upload, pay and sign from your phone</h3>
-                  <p>
-                    Our local office reaches out by email, text or phone. Send your driver's license and proof of
-                    insurance, we approve them, then you pay and e-sign the rental agreement.
-                  </p>
-                </div>
-              </li>
-              <li class="reveal">
-                <span class="step-num" aria-hidden="true">3</span>
-                <div>
-                  <h3>Walk out to your vehicle</h3>
-                  <p>
-                    We text or email exactly where it is parked. Collect your bags, walk to the lot in front of the
-                    terminal, and go.
-                  </p>
-                </div>
-              </li>
-              <li class="reveal">
-                <span class="step-num" aria-hidden="true">4</span>
-                <div>
-                  <h3>Return it on your schedule</h3>
-                  <p>
-                    Park it and text us where and when. Early flight or late night, after-hours returns are fine.
-                  </p>
-                </div>
-              </li>
+              {%- endfor %}
             </ol>
 
             <p class="verify-note">
-              Got a text from us and want to be sure it is real? Call the office at
-              <a href="tel:+14065870933">(406) 587-0933</a> and we will confirm your reservation.
+              {{ pickup.verify_note | escape }} <a href="tel:+1{{ tel }}">{{ b.phone | escape }}</a>.
             </p>
           </div>
         </div>
@@ -220,115 +169,38 @@
       <section class="section fleet" id="fleet" aria-labelledby="fleet-title">
         <div class="wrap">
           <div class="section-head">
-            <h2 id="fleet-title">Pick the size of the trip</h2>
-            <p class="section-lede">
-              Every class is chosen for Montana roads. Models listed are in the fleet today; your reservation holds a
-              vehicle class, and availability changes by date.
-            </p>
+            <h2 id="fleet-title">{{ fleet.heading | escape }}</h2>
+            <p class="section-lede">{{ fleet.lede | escape }}</p>
           </div>
 
           <div class="fleet-grid">
-            <article class="fleet-card fleet-card--wide reveal">
-              <img
-                src="./assets/fleet-van-1400.webp"
-                srcset="./assets/fleet-van-800.webp 800w, ./assets/fleet-van-1400.webp 1400w"
-                sizes="(min-width: 900px) 56vw, 100vw"
-                width="1400"
-                height="788"
-                loading="lazy"
-                decoding="async"
-                alt="Hikers heading up the trail from a white low-roof passenger van parked at an autumn trailhead"
-              />
+            {%- for c in fleet.classes %}
+            {%- if c.size == "wide" %}{% assign fs = "(min-width: 900px) 56vw, 100vw" %}{% else %}{% assign fs = "(min-width: 900px) 40vw, 100vw" %}{% endif %}
+            <article class="fleet-card fleet-card--{{ c.size | default: 'wide' }} reveal">
+              {% include img.html src=c.image alt=c.image_alt sizes=fs %}
               <div class="fleet-body">
-                <h3>Passenger vans</h3>
-                <p class="fleet-for">Teams, wedding parties and crews who want one vehicle and one driver.</p>
+                <h3>{{ c.name | escape }}</h3>
+                <p class="fleet-for">{{ c.for | escape }}</p>
                 <ul role="list" class="model-list">
-                  <li>Ford Transit 350 XL AWD, low roof</li>
+                  {%- for m in c.models %}
+                  <li>{{ m | escape }}</li>
+                  {%- endfor %}
                 </ul>
               </div>
             </article>
-
-            <article class="fleet-card fleet-card--narrow reveal">
-              <img
-                src="./assets/fleet-minivan-1200.webp"
-                srcset="./assets/fleet-minivan-700.webp 700w, ./assets/fleet-minivan-1200.webp 1200w"
-                sizes="(min-width: 900px) 40vw, 100vw"
-                width="1200"
-                height="900"
-                loading="lazy"
-                decoding="async"
-                alt="A blue minivan with its sliding door open beside a cooler, daypacks and hiking boots at a trailhead"
-              />
-              <div class="fleet-body">
-                <h3>Minivans</h3>
-                <p class="fleet-for">Families and friend groups who want sliding doors and three rows.</p>
-                <ul role="list" class="model-list">
-                  <li>Toyota Sienna Hybrid AWD, 8-passenger</li>
-                  <li>Toyota Sienna Hybrid AWD, 7-passenger</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="fleet-card fleet-card--narrow reveal">
-              <img
-                src="./assets/fleet-crossover-1200.webp"
-                srcset="./assets/fleet-crossover-700.webp 700w, ./assets/fleet-crossover-1200.webp 1200w"
-                sizes="(min-width: 900px) 40vw, 100vw"
-                width="1200"
-                height="900"
-                loading="lazy"
-                decoding="async"
-                alt="A blue-gray compact crossover parked at a gravel pullout beside a wide Montana river"
-              />
-              <div class="fleet-body">
-                <h3>Cars and crossovers</h3>
-                <p class="fleet-for">Couples and solo travelers who still want all-wheel drive.</p>
-                <ul role="list" class="model-list">
-                  <li>Toyota Corolla Hybrid AWD</li>
-                  <li>Subaru Crosstrek AWD</li>
-                  <li>Toyota Corolla Cross AWD</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="fleet-card fleet-card--wide reveal">
-              <img
-                src="./assets/fleet-suv-1200.webp"
-                srcset="./assets/fleet-suv-700.webp 700w, ./assets/fleet-suv-1200.webp 1200w"
-                sizes="(min-width: 900px) 56vw, 100vw"
-                width="1200"
-                height="800"
-                loading="lazy"
-                decoding="async"
-                alt="A gray compact SUV with skis on its roof rack driving a snow-packed mountain road"
-              />
-              <div class="fleet-body">
-                <h3>SUVs</h3>
-                <p class="fleet-for">Ski gear, coolers and room for the drive through Gallatin Canyon.</p>
-                <ul role="list" class="model-list">
-                  <li>Nissan Rogue Rock Creek AWD</li>
-                  <li>Ford Bronco Sport AWD</li>
-                  <li>Mazda CX-50 AWD</li>
-                  <li>Subaru Ascent AWD, three rows</li>
-                  <li>Kia Telluride AWD, three rows</li>
-                  <li>Ford Expedition 4x4</li>
-                  <li>Toyota Sequoia 4x4</li>
-                  <li>Ford Bronco Raptor 4x4</li>
-                </ul>
-              </div>
-            </article>
+            {%- endfor %}
           </div>
 
           <p class="fleet-cta">
             <a
               class="text-link"
-              href="https://nextcarrental.com/car-rental-Bozeman.html"
+              href="{{ b.booking_url | escape }}"
               target="_blank"
               rel="noopener noreferrer"
-              >See live rates for your dates<span aria-hidden="true"> &rarr;</span></a
+              >{{ fleet.link_text | escape }}<span aria-hidden="true"> &rarr;</span></a
             >
           </p>
-          <p class="fleet-note">Photos are representative. Exact model, trim and color depend on availability.</p>
+          <p class="fleet-note">{{ fleet.note | escape }}</p>
         </div>
       </section>
 
@@ -336,11 +208,8 @@
       <section class="section drives" id="drives" aria-labelledby="drives-title">
         <div class="wrap drives-grid">
           <div class="drives-intro">
-            <h2 id="drives-title">Big Sky in an hour. Yellowstone in ninety minutes.</h2>
-            <p>
-              Mileage is unlimited as long as you stay in Montana, Wyoming and Idaho. That covers Yellowstone,
-              Grand Teton and Jackson, and Glacier.
-            </p>
+            <h2 id="drives-title">{{ drives.heading | escape }}</h2>
+            <p>{{ drives.intro | escape }}</p>
           </div>
 
           <div class="routes">
@@ -356,33 +225,21 @@
                 </tr>
               </thead>
               <tbody>
+                {%- for r in drives.routes %}
                 <tr>
                   <th scope="row">
-                    Big Sky
-                    <span class="route-via">US-191 through Gallatin Canyon</span>
+                    {{ r.place | escape }}
+                    {%- if r.via %}
+                    <span class="route-via">{{ r.via | escape }}</span>
+                    {%- endif %}
                   </th>
-                  <td>About 50 mi</td>
-                  <td>About 1 hr</td>
+                  <td>{{ r.distance | escape }}</td>
+                  <td>{{ r.time | escape }}</td>
                 </tr>
-                <tr>
-                  <th scope="row">
-                    Yellowstone, North Entrance
-                    <span class="route-via">I-90 to Livingston, then US-89 through Paradise Valley to Gardiner</span>
-                  </th>
-                  <td>About 85 mi</td>
-                  <td>About 1.5 hr</td>
-                </tr>
-                <tr>
-                  <th scope="row">
-                    Yellowstone, West Entrance
-                    <span class="route-via">US-191 past Big Sky to West Yellowstone</span>
-                  </th>
-                  <td>About 90 mi</td>
-                  <td>1 hr 45 min to 2 hr</td>
-                </tr>
+                {%- endfor %}
               </tbody>
             </table>
-            <p class="route-note">Times are for clear roads without stops. Winter weather and wildlife add to them.</p>
+            <p class="route-note">{{ drives.note | escape }}</p>
           </div>
         </div>
       </section>
@@ -391,30 +248,17 @@
       <section class="section groups" id="groups" aria-labelledby="groups-title">
         <div class="wrap groups-grid">
           <div class="groups-copy">
-            <h2 id="groups-title">Vans for crews, teams and agencies</h2>
-            <p class="section-lede">
-              Need several vehicles, or a van for several weeks? Skip the booking engine and talk to the people who
-              own the fleet.
-            </p>
+            <h2 id="groups-title">{{ groups.heading | escape }}</h2>
+            <p class="section-lede">{{ groups.lede | escape }}</p>
             <ul class="check-list" role="list">
-              <li>All-wheel-drive passenger vans seating up to 15</li>
-              <li>Multi-vehicle and multi-week rentals quoted directly</li>
-              <li>Based in Belgrade, minutes from the BZN terminal</li>
-              <li>Woman-owned small business, registered in SAM.gov</li>
+              {%- for pt in groups.points %}
+              <li>{{ pt | escape }}</li>
+              {%- endfor %}
             </ul>
-            <a class="btn btn-outline" href="#contact" data-prefill="group">Request a group quote</a>
+            <a class="btn btn-outline" href="#contact" data-prefill="group">{{ groups.button | escape }}</a>
           </div>
           <figure class="groups-figure reveal">
-            <img
-              src="./assets/fleet-row-1400.webp"
-              srcset="./assets/fleet-row-800.webp 800w, ./assets/fleet-row-1400.webp 1400w"
-              sizes="(min-width: 900px) 56vw, 100vw"
-              width="1400"
-              height="788"
-              loading="lazy"
-              decoding="async"
-              alt="A white passenger van, compact SUVs, a blue minivan and larger SUVs parked in a row on a lot under a pink evening sky"
-            />
+            {% include img.html src=groups.image alt=groups.image_alt sizes="(min-width: 900px) 56vw, 100vw" width="1400" height="788" %}
           </figure>
         </div>
       </section>
@@ -423,97 +267,19 @@
       <section class="section basics" id="basics" aria-labelledby="basics-title">
         <div class="wrap basics-grid">
           <div class="basics-intro">
-            <h2 id="basics-title">Rental basics, in plain English</h2>
-            <p>The short version of our terms. Your rental agreement has the full text.</p>
+            <h2 id="basics-title">{{ basics.heading | escape }}</h2>
+            <p>{{ basics.intro | escape }}</p>
           </div>
 
           <div class="faq">
-            <details name="basics" open>
-              <summary>Who can rent?</summary>
+            {%- for q in basics.faqs %}
+            <details name="basics"{% if forloop.first %} open{% endif %}>
+              <summary>{{ q.question | escape }}</summary>
               <div class="faq-body">
-                <p>
-                  Renters must be at least 21 with a valid driver's license, a photo ID, and a credit or debit card
-                  in their own name.
-                </p>
-                <p>
-                  Drivers aged 21 to 24 pay an additional $25 per day, can rent selected vehicle classes, and need
-                  to show proof of insurance.
-                </p>
+                {{ q.answer | markdownify }}
               </div>
             </details>
-
-            <details name="basics">
-              <summary>What insurance do I need?</summary>
-              <div class="faq-body">
-                <p>
-                  You need full-coverage auto insurance for the rental, through your booking agent, a qualifying
-                  credit card benefit, or your own policy.
-                </p>
-                <p>
-                  Our optional Collision Damage Waiver covers collision damage to the rental vehicle only. It does
-                  not cover glass, tires or wheels.
-                </p>
-              </div>
-            </details>
-
-            <details name="basics">
-              <summary>Where can I drive, and how far?</summary>
-              <div class="faq-body">
-                <p>Drive anywhere in Montana, Wyoming and Idaho with unlimited mileage.</p>
-                <p>
-                  Outside those three states, a $50 per day cross-border fee applies, mileage is limited to 100
-                  miles per day, and extra miles are $1.00 each.
-                </p>
-              </div>
-            </details>
-
-            <details name="basics">
-              <summary>How much is the deposit?</summary>
-              <div class="faq-body">
-                <p>
-                  A refundable deposit of $200 to $500 is held on your card and released after the vehicle is
-                  returned.
-                </p>
-              </div>
-            </details>
-
-            <details name="basics">
-              <summary>What about fuel?</summary>
-              <div class="faq-body">
-                <p>
-                  Return the vehicle with the same fuel level it had at pickup. If it comes back lower, we refill
-                  it at $4.89 per gallon plus a $7.00 administration fee.
-                </p>
-              </div>
-            </details>
-
-            <details name="basics">
-              <summary>Can I return after hours?</summary>
-              <div class="faq-body">
-                <p>
-                  Yes. Text the agent who contacted you at pickup with where the vehicle is parked and what time
-                  you parked it. Without that text, the rental stays open until we verify the vehicle the next
-                  morning.
-                </p>
-              </div>
-            </details>
-
-            <details name="basics">
-              <summary>Can I drop the vehicle in another city?</summary>
-              <div class="faq-body">
-                <p>No. One-way rentals are not available. Every vehicle comes back to its pickup location.</p>
-              </div>
-            </details>
-
-            <details name="basics">
-              <summary>Can I take it off-road?</summary>
-              <div class="faq-body">
-                <p>
-                  No. Our vehicles are for paved, maintained roads only. A vehicle returned with excessive mud is
-                  charged a $300 cleaning fee.
-                </p>
-              </div>
-            </details>
+            {%- endfor %}
           </div>
         </div>
       </section>
@@ -522,28 +288,25 @@
       <section class="section contact" id="contact" aria-labelledby="contact-title">
         <div class="wrap contact-grid">
           <div class="contact-info">
-            <h2 id="contact-title">Tell us about the trip</h2>
-            <p class="section-lede">
-              For a standard rental, the fastest route is to book online. For groups, long rentals or questions, send
-              a note or call and you will reach our Belgrade office.
-            </p>
+            <h2 id="contact-title">{{ contact.heading | escape }}</h2>
+            <p class="section-lede">{{ contact.lede | escape }}</p>
 
             <dl class="contact-list">
               <div>
                 <dt>Call</dt>
-                <dd><a href="tel:+14065870933">(406) 587-0933</a></dd>
+                <dd><a href="tel:+1{{ tel }}">{{ b.phone | escape }}</a></dd>
               </div>
               <div>
                 <dt>Email</dt>
-                <dd><a href="mailto:bozeman@nextcar.com">bozeman@nextcar.com</a></dd>
+                <dd><a href="mailto:{{ b.email | escape }}">{{ b.email | escape }}</a></dd>
               </div>
               <div>
                 <dt>Office</dt>
                 <dd>
-                  1377 Spooner Rd, Suite A3<br />Belgrade, MT 59714<br />
+                  {{ b.street | escape }}<br />{{ b.city | escape }}, {{ b.state | escape }} {{ b.zip }}<br />
                   <a
                     class="text-link"
-                    href="https://www.google.com/maps/search/?api=1&query=1377+Spooner+Rd+Belgrade+MT+59714"
+                    href="https://www.google.com/maps/search/?api=1&amp;query={{ b.street | append: ' ' | append: b.city | append: ' ' | append: b.state | append: ' ' | append: b.zip | url_encode }}"
                     target="_blank"
                     rel="noopener noreferrer"
                     >Get directions<span aria-hidden="true"> &rarr;</span></a
@@ -555,7 +318,7 @@
 
           <div class="quote-card">
             <form class="quote-form" data-quote-form novalidate>
-              <h3>Request a quote</h3>
+              <h3>{{ contact.form_title | escape }}</h3>
 
               <div class="field">
                 <label for="q-name">Name</label>
@@ -613,11 +376,11 @@
               <p>Send it from your own email so our reply lands in your inbox.</p>
               <pre class="quote-text" data-quote-text></pre>
               <div class="quote-actions">
-                <a class="btn btn-primary" href="mailto:bozeman@nextcar.com" data-quote-mail>Open in email</a>
+                <a class="btn btn-primary" href="mailto:{{ b.email | escape }}" data-quote-mail>Open in email</a>
                 <button class="btn btn-outline" type="button" data-quote-copy>Copy request</button>
               </div>
               <p class="quote-hint" data-quote-hint>
-                Email not opening? Copy the request and send it to bozeman@nextcar.com, or call (406) 587-0933.
+                Email not opening? Copy the request and send it to {{ b.email | escape }}, or call {{ b.phone | escape }}.
               </p>
               <button class="text-link quote-edit" type="button" data-quote-edit>Edit details</button>
             </div>
@@ -633,12 +396,11 @@
             <span class="wordmark-name">VanVentures</span>
             <span class="wordmark-place">Montana</span>
           </p>
-          <p class="footer-line">Operating NextCar of Bozeman. Locally owned in the Gallatin Valley.</p>
+          <p class="footer-line">{{ b.footer_line | escape }}</p>
         </div>
         <address class="footer-address">
-          1377 Spooner Rd, Suite A3<br />
-          Belgrade, MT 59714<br />
-          <a href="tel:+14065870933">(406) 587-0933</a>
+          {{ b.street | escape }}<br />{{ b.city | escape }}, {{ b.state | escape }} {{ b.zip }}<br />
+          <a href="tel:+1{{ tel }}">{{ b.phone | escape }}</a>
         </address>
         <nav aria-label="Footer">
           <ul role="list" class="footer-links">
@@ -646,7 +408,7 @@
             <li><a href="#fleet">Fleet</a></li>
             <li><a href="#basics">Rental basics</a></li>
             <li>
-              <a href="https://nextcarrental.com/car-rental-Bozeman.html" target="_blank" rel="noopener noreferrer"
+              <a href="{{ b.booking_url | escape }}" target="_blank" rel="noopener noreferrer"
                 >Book online</a
               >
             </li>
@@ -654,10 +416,10 @@
         </nav>
       </div>
       <div class="wrap footer-legal">
-        <p>&copy; 2026 VanVentures Montana. All rights reserved.</p>
+        <p>&copy; {{ site.time | date: "%Y" }} {{ b.name | escape }}. All rights reserved.</p>
       </div>
     </footer>
 
-    <script src="./app.js" defer></script>
+    <script src="/app.js" defer></script>
   </body>
 </html>

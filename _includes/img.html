@@ -1,0 +1,18 @@
+{%- comment -%}
+Responsive image. Original photos have a smaller copy for phones; uploaded photos are used as-is.
+Params: src, alt, sizes, class, eager, ratio (original width/height pairs keyed by file).
+{%- endcomment -%}
+{%- assign src = include.src -%}
+{%- assign w = nil -%}{%- assign sw = nil -%}
+{%- if src contains '-1672.webp' -%}{%- assign w = 1672 -%}{%- assign sw = 900 -%}{%- assign small = src | replace: '-1672.webp', '-900.webp' -%}
+{%- elsif src contains '-1400.webp' -%}{%- assign w = 1400 -%}{%- assign sw = 800 -%}{%- assign small = src | replace: '-1400.webp', '-800.webp' -%}
+{%- elsif src contains '-1200.webp' -%}{%- assign w = 1200 -%}{%- assign sw = 700 -%}{%- assign small = src | replace: '-1200.webp', '-700.webp' -%}
+{%- endif -%}
+{%- if src contains '/uploads/' -%}{%- assign w = nil -%}{%- endif -%}
+<img{% if include.class %} class="{{ include.class }}"{% endif %}
+  src="{{ src | escape }}"
+  {%- if w %} srcset="{{ small | escape }} {{ sw }}w, {{ src | escape }} {{ w }}w"{% endif %}
+  sizes="{{ include.sizes }}"
+  {%- if w and include.width %} width="{{ include.width }}" height="{{ include.height }}"{% endif %}
+  {%- if include.eager %} fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %}
+  alt="{{ include.alt | escape }}" />
