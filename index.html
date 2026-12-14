@@ -16,6 +16,8 @@
       content="{{ seo.description | escape }}"
     />
     <link rel="canonical" href="https://vanventuresmt.com/" />
+    <meta name="keywords" content="van rental Bozeman, 15 passenger van rental Bozeman airport, BZN van rental, AWD van rental Montana, Big Sky group van rental, Yellowstone van rental, contactless car rental Bozeman, NextCar Bozeman direct booking" />
+    <meta name="robots" content="index, follow" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://vanventuresmt.com/" />
     <meta property="og:title" content="{{ seo.share_title | escape }}" />
@@ -24,6 +26,11 @@
       content="{{ seo.share_description | escape }}"
     />
     <meta property="og:image" content="https://vanventuresmt.com{{ seo.share_image }}" />
+    <meta property="og:site_name" content="VanVentures Montana" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ seo.share_title | escape }}" />
+    <meta name="twitter:description" content="{{ seo.share_description | escape }}" />
+    <meta name="twitter:image" content="https://vanventuresmt.com{{ seo.share_image }}" />
     <meta name="theme-color" content="#1f3329" />
     <link rel="icon" href="data:," />
     <script>
@@ -42,27 +49,21 @@
     <link rel="stylesheet" href="/base.css" />
     <link rel="stylesheet" href="/style.css" />
 
+    {% include schema-autorental.html %}
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "AutoRental",
-        "name": {{ b.name | jsonify }},
-        "url": "https://vanventuresmt.com/",
-        "image": "https://vanventuresmt.com{{ seo.share_image }}",
-        "alternateName": {{ b.alternate_name | jsonify }},
-        "description": {{ seo.share_description | jsonify }},
-        "telephone": "+1-{{ tel | slice: 0, 3 }}-{{ tel | slice: 3, 3 }}-{{ tel | slice: 6, 4 }}",
-        "email": {{ b.email | jsonify }},
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": {{ b.street | jsonify }},
-          "addressLocality": {{ b.city | jsonify }},
-          "addressRegion": {{ b.state | jsonify }},
-          "postalCode": "{{ b.zip }}",
-          "addressCountry": "US"
-        },
-        "areaServed": ["Bozeman", "Belgrade", "Big Sky", "Yellowstone National Park"]
-      }
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- for q in basics.faqs %}
+        {
+          "@type": "Question",
+          "name": {{ q.question | jsonify }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ q.answer | strip_newlines | jsonify }} }
+        }{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ]
+    }
     </script>
   </head>
 
@@ -284,6 +285,22 @@
         </div>
       </section>
 
+      <!-- Guides -->
+      <section class="section guides" id="guides" aria-labelledby="guides-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="guides-title">Bozeman van rental guides</h2>
+            <p class="section-lede">Plain answers about renting an AWD van in Bozeman, driving to Big Sky and Yellowstone, and how contactless pickup at BZN works.</p>
+          </div>
+          <ul class="check-list" role="list">
+            <li><a href="/15-passenger-van-rental-bozeman/">15-passenger AWD van rental in Bozeman (BZN airport)</a></li>
+            <li><a href="/big-sky-yellowstone-group-van-rental/">Big Sky and Yellowstone group van rental from Bozeman</a></li>
+            <li><a href="/contactless-car-rental-bozeman/">Contactless car rental in Bozeman: how pickup works and rental FAQ</a></li>
+          </ul>
+          <p>Book direct and save 20%. Call or text <a href="tel:+1{{ tel }}">(406) 587-0933</a>.</p>
+        </div>
+      </section>
+
       <!-- Contact -->
       <section class="section contact" id="contact" aria-labelledby="contact-title">
         <div class="wrap contact-grid">
@@ -407,6 +424,9 @@
             <li><a href="#pickup">Express pickup</a></li>
             <li><a href="#fleet">Fleet</a></li>
             <li><a href="#basics">Rental basics</a></li>
+            <li><a href="/15-passenger-van-rental-bozeman/">15-passenger van rental Bozeman</a></li>
+            <li><a href="/big-sky-yellowstone-group-van-rental/">Big Sky &amp; Yellowstone group vans</a></li>
+            <li><a href="/contactless-car-rental-bozeman/">Contactless pickup &amp; FAQ</a></li>
             <li>
               <a href="{{ b.booking_url | escape }}" target="_blank" rel="noopener noreferrer"
                 >Book online</a
