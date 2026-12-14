@@ -1,0 +1,44 @@
+{%- assign b = site.data.business -%}
+{%- assign tel = b.phone | remove: '(' | remove: ')' | remove: ' ' | remove: '-' | remove: '.' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["AutoRental", "LocalBusiness"],
+  "@id": "https://vanventuresmt.com/#business",
+  "name": {{ b.name | jsonify }},
+  "alternateName": {{ b.alternate_name | jsonify }},
+  "url": "https://vanventuresmt.com/",
+  "image": "https://vanventuresmt.com/assets/og.jpg",
+  "logo": "https://vanventuresmt.com/assets/og.jpg",
+  "description": "VanVentures Montana is the locally owned company behind NextCar of Bozeman. AWD and 4WD van, SUV, minivan and car rentals at Bozeman Yellowstone International Airport (BZN) with fully contactless, no-counter pickup. Book direct and save 20%: call or text (406) 587-0933.",
+  "telephone": "+1-{{ tel | slice: 0, 3 }}-{{ tel | slice: 3, 3 }}-{{ tel | slice: 6, 4 }}",
+  "email": {{ b.email | jsonify }},
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": {{ b.street | jsonify }},
+    "addressLocality": {{ b.city | jsonify }},
+    "addressRegion": {{ b.state | jsonify }},
+    "postalCode": "{{ b.zip }}",
+    "addressCountry": "US"
+  },
+  "areaServed": [
+    {"@type": "City", "name": "Bozeman, Montana"},
+    {"@type": "City", "name": "Belgrade, Montana"},
+    {"@type": "Place", "name": "Bozeman Yellowstone International Airport (BZN)"},
+    {"@type": "Place", "name": "Big Sky, Montana"},
+    {"@type": "Place", "name": "Yellowstone National Park"},
+    {"@type": "State", "name": "Montana"},
+    {"@type": "State", "name": "Wyoming"},
+    {"@type": "State", "name": "Idaho"}
+  ],
+  "knowsAbout": ["15-passenger van rental Bozeman", "AWD van rental Montana", "Big Sky group van rental", "Yellowstone van rental", "contactless car rental Bozeman airport", "NextCar Bozeman direct booking"],
+  "makesOffer": [
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "15-passenger AWD van rental in Bozeman (Ford Transit 350 XL AWD)", "description": "All-wheel-drive 15-passenger Ford Transit 350 XL rental at Bozeman Yellowstone International Airport (BZN) with contactless pickup and unlimited mileage in Montana, Wyoming and Idaho."}},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AWD minivan rental in Bozeman (Toyota Sienna Hybrid AWD, 7 and 8 passenger)"}},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AWD and 4WD SUV rental in Bozeman for Big Sky and Yellowstone"}},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AWD car and crossover rental in Bozeman"}},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Group, crew and multi-week van rentals quoted directly"}}
+  ],
+  "potentialAction": {"@type": "ReserveAction", "target": {{ b.booking_url | jsonify }}, "name": "Book direct with NextCar of Bozeman"}
+}
+</script>
