@@ -426,6 +426,36 @@ h3 {
   }
 }
 
+/* Review proof strip */
+.proof {
+  background: var(--color-dark);
+  color: #f4f0e6;
+}
+.proof-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3) var(--space-8);
+  padding-block: var(--space-6);
+}
+.proof-rating {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.proof-stars {
+  color: #e8a33d;
+  letter-spacing: 0.08em;
+}
+.proof-text {
+  font-size: var(--text-sm);
+  max-width: 62ch;
+}
+.proof-text a {
+  color: #f4f0e6;
+}
+
 /* Facts */
 .facts {
   background: var(--color-surface-offset);
